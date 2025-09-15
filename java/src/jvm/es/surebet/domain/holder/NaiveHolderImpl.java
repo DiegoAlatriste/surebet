@@ -1,0 +1,48 @@
+package es.surebet.domain.holder;
+
+public class NaiveHolderImpl implements Holder{
+
+	private String name;
+	private String description;
+	
+	public NaiveHolderImpl(String name, String description) {
+		super();
+		this.name = name;
+		this.description = description;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public String name() {
+		return name;
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((name == null) ? 0 : name.hashCode());
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		NaiveHolderImpl other = (NaiveHolderImpl) obj;
+		if (name == null) {
+			if (other.name != null)
+				return false;
+		} else if (!name.equals(other.name))
+			return false;
+		return true;
+	}
+	
+	
+}

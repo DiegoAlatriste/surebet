@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title data-bind="text: pageTitle">Sure Bet Trader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/static/images/favicon.ico" rel="icon" type="image/x-icon" />
+  <link rel="stylesheet" href="/static/css/bootstrap.3.3.5.min.css">
+  <link rel="stylesheet" href="/static/css/bootstrap-theme.3.3.5.min.css">
+  <link rel="stylesheet" href="/static/css/bootstrap-datepicker.min.css" />
+  <link rel="stylesheet" href="/static/css/bootstrap-datepicker3.min.css" />
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+  <div class="container" style="display:none;" data-bind="visible: true">
+    <div class="row">
+      <div class="col-md-2 col-sm-3 col-xs-6"><h3 data-bind="clock: currentTime"></h3></div>
+      <div class="col-md-8 col-sm-6 hidden-xs"><div class="well" id="logger"></div></div>
+      <div class="col-md-2 col-sm-3 col-xs-6"><h3 data-bind="timer: tradingTime, click: resetTimer, style: { color: countDown() ? 'red' : 'black' }" title="Click to reset" class="pull-right" style="cursor: pointer;"></h3></div>
+    </div>
+
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#">Sure Bets</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li class="active"><a data-toggle="pill" href="#trading-section">Trading</a></li>
+            <li><a data-toggle="pill" href="#bookmakers-section">Bookmakers</a></li>
+            <li><a data-toggle="pill" href="#statistics-section">Statistics</a></li>
+            <li><a data-toggle="pill" href="#search-section">Search</a></li>
+            <li><a data-toggle="pill" href="#accounting-section">Accounting</a></li>
+            <li><a data-toggle="pill" href="#reports-section">Reports</a></li>
+            <li><a data-toggle="pill" href="#configuration-section">Configuration</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Common Actions <span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'select-sport', {'sport':'Football'})">Select Football</a></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'select-sport', {'sport':'Tennis'})">Select Tennis</a></li>
+                <li role="separator" class="divider"></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'get-balance', {})">Get Balances</a></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'get-transaction-list', {})">Get Transaction List</a></li>
+                <li role="separator" class="divider"></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'refresh', {})">Refresh All</a></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'check', {})">Check All</a></li>
+                <li><a href="#" data-bind="click: doCommonAction.bind($data, 'quit', {})">Close All</a></li>
+                <li role="separator" class="divider"></li>
+                <li><a href="#" data-bind="click: keepAlive.bind($data)">Keep Alive</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div><!--/.nav-collapse -->
+      </div>
+    </nav>
+
+    <div class="tab-content">
+
+      <div id="trading-section" class="tab-pane fade in active">
+        <script type="text/html" id="trading"></script>
+      </div>
+
+      <div id="bookmakers-section" class="tab-pane fade">
+        <script type="text/html" id="bookmakers"></script>
+      </div>
+
+      <div id="statistics-section" class="tab-pane fade">
+        <script type="text/html" id="statistics"></script>
+      </div>
+
+      <div id="search-section" class="tab-pane fade">
+        <script type="text/html" id="search"></script>
+      </div>
+
+      <div id="accounting-section" class="tab-pane fade">
+        <script type="text/html" id="accounting"></script>
+      </div>
+
+      <div id="reports-section" class="tab-pane fade">
+        <script type="text/html" id="reports"></script>
+      </div>
+
+      <div id="configuration-section" class="tab-pane fade">
+        <script type="text/html" id="configuration"></script>
+      </div>
+
+    </div>
+    <div>
+      <audio id="audio-alarm" src="/static/audio/sonar_x.wav" preload="auto"></audio>
+    </div>
+  </div>
+  <script src="/static/js/vendors/jquery-1.11.3.min.js"></script>
+  <script src="/static/js/vendors/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/js/vendors/bootstrap-3.3.5.min.js"></script>
+  <script src="/static/js/vendors/bootstrap-datepicker.min.js"></script>
+  <script src="/static/js/vendors/masonry.pkgd.3.3.1.min.js"></script>
+  <script src="/static/js/vendors/knockout-3.3.0.js"></script>
+  <script src="/static/js/vendors/knockout.validation.min.js"></script>
+  <script src="/static/js/custom/utils.js"></script>
+  <script src="/static/js/custom/koBindings.js"></script>
+  <script src="/static/js/models/action.js"></script>
+  <script src="/static/js/models/bookmaker.js"></script>
+  <script src="/static/js/models/constraint.js"></script>
+  <script src="/static/js/models/executedbet.js"></script>
+  <script src="/static/js/models/normalizationcache.js"></script>
+  <script src="/static/js/models/statemachine.js"></script>
+  <script src="/static/js/models/statistics.js"></script>
+  <script src="/static/js/models/transaction.js"></script>
+  <script src="/static/js/models/bet.js"></script>
+  <script src="/static/js/models/surebet.js"></script>
+  <script src="/static/js/models/tradingbetitem.js"></script>
+  <script src="/static/js/models/tradingbet.js"></script>
+  <script src="/static/js/app.js"></script>
+
+</body>
+</html>

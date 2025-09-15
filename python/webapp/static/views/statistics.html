@@ -1,0 +1,87 @@
+<!-- ko with: statistics -->
+<div class="row">
+  <div class="col-sm-4">
+    <ul class="list-group">
+      <li class="list-group-item"><strong>Sure Bet Detected: </strong> <span data-bind="text: numberOfSureBets"></span></li>
+      <li class="list-group-item"><strong>Median Yield: </strong> <span data-bind="number: medianYield, symbol: '%'"></span></li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm-4">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Prepared</h3>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Requests</th>
+                <th>Success Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-bind="text: numberOfPrepareRequested">?</span></td>
+                <td><span data-bind="number: prepareSuccessRatio, symbol: '%', precision: 1"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Cancelled</h3>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Requests</th>
+                <th>Success Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-bind="text: numberOfCancelRequested">?</span></td>
+                <td><span data-bind="number: cancelSuccessRatio, symbol: '%', precision: 1"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3 class="panel-title">Bet</h3>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Requests</th>
+                <th>Success Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-bind="text: numberOfBetRequested">?</span></td>
+                <td><span data-bind="number: betSuccessRatio, symbol: '%', precision: 1"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /ko -->

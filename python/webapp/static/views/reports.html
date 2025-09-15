@@ -1,0 +1,68 @@
+<div class="row">
+  <div class="col-sm-12 col-sm-12 col-xs-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Report parameters</h3>
+      </div>
+      <div class="panel-body">
+        <form>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="report-fields">Fields:</label>
+            <select id="report-fields" class="form-control" size="3" multiple>
+            <option value="bets"># Bets</option>
+            <option value="profit">Profit (&euro;)</option>
+            <option value="stake">Stake (&euro;)</option>
+            </select>
+          </div>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="axis">Axis:</label>
+            <select id="report-axis" class="form-control" size="5" multiple>
+            <option value="time.hour">Hour</option>
+            <option value="time.dayOfWeek">Day of Week</option>
+            <option value="time.month">Month</option>
+            <option value="bookmaker">Bookmaker</option>
+            <option value="sport">Sport</option>
+            </select>
+          </div>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="sort">Order by:</label>
+            <select id="report-sort" class="form-control" size="5" multiple>
+            <option value="bets"># Bets ASC</option>
+            <option value="-bets"># Bets DESC</option>
+            <option value="profit">Profit ASC</option>
+            <option value="-profit">Profit DESC</option>
+            <option value="stake">Stake ASC</option>
+            <option value="-stake">Stake DESC</option>
+            <option value="time.hour">Hour ASC</option>
+            <option value="-time.hour">Hour DESC</option>
+            <option value="time.dayOfWeek">Day of Week ASC</option>
+            <option value="-time.dayOfWeek">Day of Week DESC</option>
+            <option value="time.month">Month ASC</option>
+            <option value="-time.month">Month DESC</option>
+            <option value="bookmaker">Bookmaker ASC</option>
+            <option value="-bookmaker">Bookmaker DESC</option>
+            <option value="sport">Sport ASC</option>
+            <option value="-sport">Sport DESC</option>
+            </select>
+          </div>
+          <div class="col-md-3 col-sm-3 col-xs-6">
+            <div class="wrapper">
+              <button type="submit" class="btn btn-default" data-bind="click: sendReportRequest">
+                <i class='glyphicon glyphicon-search'></i> Generate
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ko if: report() -->
+<div class="row">
+  <div class="col-md-6"><h3>Report generated</h3></div>
+</div>
+<div class="row">
+  <div class="container theme-showcase" data-bind="report: report()">
+  </div>
+</div>
+<!-- /ko -->

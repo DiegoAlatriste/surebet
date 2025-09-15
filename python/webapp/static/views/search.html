@@ -1,0 +1,195 @@
+<div class="row">
+  <div class="col-sm-12 col-sm-12 col-xs-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Search executed bets</h3>
+      </div>
+      <div class="panel-body">
+        <form>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="fromDate">From date:</label>
+            <div class="input-group date" id="fromDatePicker">
+                <input id="search-fromDate" type="text" class="form-control" />
+                <div class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></div>
+            </div>
+          </div>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="toDate">To date:</label>
+            <div class="input-group date" id="toDatePicker">
+                <input id="search-toDate" type="text" class="form-control" />
+                <div class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></div>
+            </div>
+          </div>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="bookmaker">Bookmaker:</label>
+            <select id="search-bookmaker" class="form-control">
+            <option value="All">All</option>
+            <!-- ko foreach: bookmakers -->
+            <option data-bind="text: name, attr: { value: name }"></option>
+            <!-- /ko -->
+            </select>
+          </div>
+          <div class="form-group col-md-3 col-sm-3 col-xs-6">
+            <label for="sport">Sport:</label>
+            <select id="search-sport" class="form-control">
+            <option value="All">All</option>
+            <!-- ko foreach: allowedSports -->
+            <option data-bind="text: $data, attr: { value: $data }"></option>
+            <!-- /ko -->
+            </select>
+          </div>
+          <div class="checkbox col-md-3 col-sm-3 col-xs-6">
+            <label>
+              <input id="search-finished" type="checkbox" checked> Finished
+            </label>
+          </div>
+          <div class="checkbox col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;">
+            <label>
+              <input id="search-pending" type="checkbox" checked> Pending
+            </label>
+          </div>
+          <div class="col-md-3 col-sm-3 col-xs-6 col-md-push-3 col-sm-push-3 col-xs-push-6">
+            <div class="wrapper">
+              <button type="submit" class="btn btn-default" data-bind="click: sendSearchRequest">
+                <i class='glyphicon glyphicon-search'></i> Search
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="bet-modal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Bet details</h4>
+      </div>
+      <div class="modal-body">
+        <form>
+          <table class="table table-bordered left-text" data-bind="with: shownExecutedBet">
+            <tbody>
+              <tr>
+                <th class="table-header">Time</th>
+                <td data-bind="html: timestamp"></td>
+              </tr>
+              <tr>
+                <th class="table-header">Yield</th>
+                <td data-bind="number: yield, symbol: '%'"></td>
+              </tr>
+              <tr>
+                <th class="table-header">Finished</th>
+                <td>
+                  <input type="checkbox" data-bind="checked: finished" />
+                </td>
+              </tr>
+              <tr>
+                <th class="table-header">Bookmaker</th>
+                <td data-bind="html: bookmaker"></td>
+              </tr>
+              <tr>
+                <th class="table-header">Holder</th>
+                <td data-bind="html: holder"></td>
+              </tr>
+              <tr>
+                <th class="table-header">Players</th>
+                <td data-bind="html: players"></td>
+              </tr>
+              <tr>
+                <th class="table-header">Stake</th>
+                <td>
+                  <input type="text" class="form-control" data-bind="textInput: stake" style="width:100px;">
+                </td>
+              </tr>
+              <tr>
+                <th class="table-header">Odds</th>
+                <td>
+                  <input type="text" class="form-control" data-bind="textInput: odds" style="width:100px;">
+                </td>
+              </tr>
+              <tr>
+                <th class="table-header">Profit</th>
+                <td>
+                  <input type="text" class="form-control" data-bind="textInput: profit" style="width:100px;">
+                </td>
+              </tr>
+              <!-- ko foreach: details -->
+              <tr>
+                <th class="table-header-embedded" data-bind="html: key"></th>
+                <td data-bind="html: $parent.formatDetailEntry($data)"></td>
+              </tr>
+              <!-- /ko -->
+            </tbody>
+          </table>
+        </form>
+      </div>
+      <div class="modal-footer" data-bind="with: shownExecutedBet">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" data-bind="click: function(data, event){ $root.editExecutedBet(data) }"><i class='glyphicon glyphicon-pencil'></i> Save changes</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- ko if: executedBets().length > 0-->
+<div class="row">
+  <div class="col-md-6"><h3>Executed bets found: <span data-bind="text: executedBets().length"></span></h3></div>
+</div>
+<div class="row">
+  <div class="container theme-showcase">
+  <table class="table table-bordered">
+    <thead>
+      <tr class="table-header">
+      <th>Date</th>
+      <th>Finished</th>
+      <th>Bookmaker</th>
+      <th>Holder & Players</th>
+      <th>Stake</th>
+      <th>Odds</th>
+      <th>Profit</th>
+      <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody data-bind="foreach: {data: executedBets}">
+      <tr>
+        <td data-bind="datetime: timestamp, format: 'break', attr: {title: id}"></td>
+        <td data-bind="text: finished, attr: {title: betGroupId}"></td>
+        <td data-bind="text: bookmaker"></td>
+        <td data-bind="html: formattedPlayers"></td>
+        <td data-bind="number: stake, symbol: '€'" nowrap></td>
+        <td data-bind="number: odds, symbol: '€'" nowrap></td>
+        <td data-bind="number: profit, symbol: '€'" nowrap></td>
+        <td nowrap style="width:175px;">
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-primary" title="Register winnings" data-bind="click: function(data, event){ $root.registerWinnings($data) }">
+              <i class='glyphicon glyphicon-ok'></i>
+            </button>
+            <button type="button" class="btn btn-primary" title="Cancel bet" data-bind="click: function(data, event){ $root.cancelExecutedBet($data) }">
+              <i class='glyphicon glyphicon-repeat'></i>
+            </button>
+            <button type="button" class="btn btn-primary" title="Delete bet" data-bind="click: function(data, event){ $root.deleteExecutedBet($data) }">
+              <i class='glyphicon glyphicon-remove'></i>
+            </button>
+            <button type="button" class="btn btn-primary" title="Show and edit bet" data-bind="click: function(data, event){ $root.showExecutedBet($data) }">
+              <i class='glyphicon glyphicon-info-sign'></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="table-header">
+        <th colspan="4">Totals:</th>
+        <th data-bind="number: totalStakeExecutedBets, symbol: '€'" nowrap></th>
+        <th title="Net profit (%)" data-bind="number: totalProfitPercentageExecutedBets, symbol: '%'" nowrap></th>
+        <th title="Net profit" data-bind="number: totalProfitExecutedBets, symbol: '€'" nowrap></th>
+        <th>&nbsp;</th>
+      </tr>
+    </tfoot>
+  </table>
+  </div>
+</div>
+<!-- /ko -->

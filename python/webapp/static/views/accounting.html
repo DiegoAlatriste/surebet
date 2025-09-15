@@ -1,0 +1,80 @@
+<div class="row">
+  <div class="col-sm-12 col-sm-12 col-xs-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Summary</h3>
+      </div>
+      <div class="panel-body">
+        <div class="col-sm-4">
+          <ul class="list-group">
+            <li class="list-group-item"><strong>Balance: </strong> <span data-bind="number: totalBalance, symbol:'€'"></span></li>
+            <li class="list-group-item"><strong>Stake: </strong> <span data-bind="number: totalStake, symbol: '€'"></span></li>
+          </ul>
+        </div>
+        <div class="col-sm-4">
+          <ul class="list-group">
+            <li class="list-group-item"><strong>Profit: </strong> <span data-bind="number: totalProfit, symbol: '€'"></span>&nbsp;&nbsp;(<span data-bind="number: totalProfitRate, symbol: '%'"></span>)</li>
+            <li class="list-group-item"><strong>Bets: </strong> <span data-bind="text: totalNumberOfBets"></span></li>
+          </ul>
+        </div>
+        <div class="col-sm-4">
+            <div class="wrapper">
+              <button type="button" class="btn btn-default" data-bind="click: sendAggregatesRequest">
+                <i class='glyphicon glyphicon-refresh'></i> Update
+              </button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+<!-- ko foreach: bookmakers -->
+  <div class="col-md-4 col-sm-4 col-xs-12 item">
+    <div data-bind="css: getHeaderClass">
+      <div class="panel-heading">
+        <h3 class="panel-title" data-bind="text: name"></h3>
+      </div>
+      <div class="panel-body">
+        <p>
+          <img width="30" data-bind="attr: {src: logo}" />
+        </p>
+        <div class="table-responsive">
+          <table class="table table-condensed">
+            <tbody class="bookmaker-table">
+              <tr>
+                <th>Balance:</th>
+                <td data-bind="number: balanceHistory()[0], symbol: '€'"></td>
+              </tr>
+              <tr>
+                <th>Stake:</th>
+                <td data-bind="number: totalStake, symbol: '€'"></td>
+              </tr>
+              <tr>
+                <th>Profit:</th>
+                <td data-bind="number: totalProfit, symbol: '€'"></td>
+              </tr>
+              <tr>
+                <th>% Profit:</th>
+                <td data-bind="number: profitRate, symbol: '%'"></td>
+              </tr>
+              <tr>
+                <th>Deposits:</th>
+                <td data-bind="number: totalDeposit, symbol: '€'"></td>
+              </tr>
+              <tr>
+                <th>Bonuses:</th>
+                <td data-bind="number: totalBonus, symbol: '€'"></td>
+              </tr>
+              <tr>
+                <th>Bets:</th>
+                <td data-bind="text: numberOfBets"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div><!-- /.col-sm-6 -->
+<!-- /ko -->
+</div>

@@ -1,0 +1,113 @@
+<div class="row" data-bind="visible: hasTradingBet">
+  <div class="col-md-6"><h3>Trading Bet</h3></div>
+</div>
+<div class="row" data-bind="visible: hasTradingBet">
+  <div class="container theme-showcase">
+    <div data-bind="visible: hasTradingBet">
+      <table class="table table-bordered">
+        <thead>
+          <tr class="table-header">
+          <th>Actions</th>
+          <th>Yield</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Bookmaker</th>
+          <th>Score</th>
+          <th>Holder</th>
+          <th>Players</th>
+          <th>Stake</th>
+          <th>Odds</th>
+          <th>Profit</th>
+          </tr>
+        </thead>
+        <tbody data-bind="with: tradingBet">
+          <!-- ko foreach: bets -->
+          <tr>
+            <!-- ko if: $index() === 0 -->
+            <td data-bind="attr: {rowspan: $parent.bets().length}">
+              <!-- ko foreach: $parent.actions -->
+              <!-- ko if: isDoable -->
+              <div class="wrapper">
+                <button style="width: 80px;" data-bind="click: $root.requestTradingAction.bind(), attr: { class: className }">
+                  <i data-bind="attr: { class: icon }"></i>&nbsp;<span data-bind="text: name"></span>
+                </button>
+              </div>
+              <!-- /ko -->
+              <!-- ko ifnot: isDoable -->
+              <img data-bind="attr: { src: logo, title: name}" />
+              <!-- /ko -->
+              <!-- /ko -->
+            </td>
+            <td data-bind="number: $parent.yield, symbol: '%', attr: {rowspan: $parent.bets().length}"></td>
+            <!-- /ko -->
+            <td data-bind="datetime: timestamp, format: 'time'"></td>
+            <td><img data-bind="attr: {src: icon, title: statusDescription}" width='16' /></td>
+            <td data-bind="text: bookmaker"></td>
+            <td data-bind="score: scores, format: 'summmary'"></td>
+            <td data-bind="text: holder"></td>
+            <td data-bind="game: players"></td>
+            <td data-bind="number: stake, symbol: '€'"></td>
+            <td data-bind="html: formattedOddsInfo"></td>
+            <td data-bind="html: formattedProfit"></td>
+          </tr>
+          <!-- /ko -->
+        </tbody>
+        <tfoot data-bind="with: tradingBet">
+          <tr class="table-header">
+            <th colspan="8" style="text-align: right">TOTAL:</th>
+            <th nowrap style="text-align: left"><span data-bind="number: totalStake, precision: 2, symbol: '€'"></span></th>
+            <th>&nbsp;</th>
+            <th><span title="Mean net profit" data-bind="number: averageProfit, precision: 2, symbol: '€'"></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- ko if: sureBets().length > 0-->
+<div class="row">
+  <div class="col-md-6"><h3>Sure Bets</h3></div>
+</div>
+<div class="row">
+  <div class="container theme-showcase">
+    <table data-bind="css: tableStyle">
+      <thead>
+      <tr class="table-header">
+        <th>Actions</th>
+        <th>Yield</th>
+        <th>Time</th>
+        <th>Bookmaker</th>
+        <th>Holder</th>
+        <th>Players</th>
+        <th>Stake</th>
+        <th>Odds</th>
+        <th>Score</th>
+      </tr>
+      </thead>
+      <tbody data-bind="foreach: {data: sureBets, beforeRemove: hideElement}">
+        <!-- ko foreach: bets -->
+        <tr>
+          <!-- ko if: $index() === 0 -->
+          <td data-bind="attr: {rowspan: $parent.bets.length}">
+            <div class="wrapper">
+              <button class="btn btn-sm btn-primary" style="width: 65px;" data-bind="click: function(data, event){ $root.trade($parent) }">
+                <i class='glyphicon glyphicon-circle-arrow-up'></i> Trade
+              </button>
+            </div>
+          </td>
+          <td data-bind="number: $parent.yield, symbol: '%', attr: {rowspan: $parent.bets.length}"></td>
+          <!-- /ko -->
+          <td data-bind="datetime: timestamp, format: 'time'"></td>
+          <td data-bind="text: bookmaker"></td>
+          <td data-bind="text: holder"></td>
+          <td data-bind="game: players"></td>
+          <td data-bind="number: stake, symbol: '€'"></td>
+          <td data-bind="number: odds, symbol: '€'"></td>
+          <td data-bind="score: scores"></td>
+        </tr>
+        <!-- /ko -->
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- /ko -->  

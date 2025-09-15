@@ -1,0 +1,104 @@
+<div class="row">
+<!-- ko foreach: bookmakers -->
+  <div class="col-md-4 col-sm-12 col-xs-12">
+    <div data-bind="css: getHeaderClass">
+      <div class="panel-heading">
+        <h3 class="panel-title" data-bind="text: name"></h3>
+      </div>
+      <div class="panel-body">
+        <p>
+          <div class="btn-group">
+            <button type="button" data-bind="css: getButtonClass">Actions</button>
+            <button type="button" data-bind="css: getButtonClass" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <span class="caret"></span>
+              <span class="sr-only">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="#" data-bind="click: $root.doBookmakerAction.bind($data, 'get-balance', {})">Get Balance</a></li>
+              <li><a href="#" data-bind="click:$root.doBookmakerAction.bind($data,'get-transaction-list', {})">Get Transaction List</a></li>
+              <li role="separator" class="divider"></li>
+              <li><a href="#" data-bind="click: $root.doBookmakerAction.bind($data, 'refresh', {})">Refresh</a></li>
+              <li><a href="#" data-bind="click: $root.doBookmakerAction.bind($data, 'check', {})">Check</a></li>
+              <li><a href="#" data-bind="click: $root.doBookmakerAction.bind($data, 'reset', {})">Reset</a></li>
+              <li role="separator" class="divider"></li>
+              <li><a href="#" data-bind="click: $root.doBookmakerAction.bind($data, 'quit', {})">Close</a></li>
+            </ul>
+          </div>
+        </p>
+        <div class="table-responsive">
+          <table class="table table-condensed">
+            <tbody class="bookmaker-table">
+              <tr>
+                <th>Enabled:</th>
+                <td><input type="checkbox" data-bind="checked: enabled" /></td>
+              </tr>
+              <tr>
+                <th>Balance:</th>
+                <td data-bind="html: formattedBalance"></td>
+              </tr>
+              <tr>
+                <th>Last Balance:</th>
+                <td data-bind="text: lastBalanceRequest"></td>
+              </tr>
+              <tr>
+                <th>Last Tx History:</th>
+                <td data-bind="text: lastTxRequest"></td>
+              </tr>
+              <tr>
+                <th>Last Refresh:</th>
+                <td data-bind="text: lastRefreshRequest"></td>
+              </tr>
+              <tr>
+                <th>Last Check:</th>
+                <td data-bind="text: lastCheckRequest"></td>
+              </tr>
+              <!-- ko if: boundedHolders().length > 0 -->
+              <tr>
+                <th>Holders bounded:</th>
+                <td>
+                  <div class="list-group btn-xs" data-bind="foreach: {data: boundedHolders}">
+                    <button type="button" class="list-group-item" data-bind="click: $root.removeBoundedHolder.bind($data,$parent)"><span><span data-bind="text: $data.holder"></span>&nbsp;&lt;&nbsp;<span data-bind="number: $data.upperBound, symbol: '€'"></span>&nbsp;&nbsp;<span class="glyphicon glyphicon-remove icon-arrow-right" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <!-- /ko -->
+              <!-- ko if: excludedHolders().length > 0 -->
+              <tr>
+                <th>Holders out:</th>
+                <td>
+                  <div class="list-group btn-xs" data-bind="foreach: {data: excludedHolders}">
+                    <button type="button" class="list-group-item" data-bind="click: $root.removeExcludedHolder.bind($data,$parent)"><span data-bind="text: $data"></span>&nbsp;&nbsp;<span class="glyphicon glyphicon-remove icon-arrow-right" aria-hidden="true"></span></button>
+                  </div>
+                </td>
+              </tr>
+              <!-- /ko -->
+            </tbody>
+          </table>
+        </div>
+        <!-- ko if: transactions().length > 0 -->
+        <div class="table-responsive" title="Transaction List">
+          <table class="table table-condensed">
+            <thead>
+              <tr class="tx-style">
+                <th class="tx-cell">Time</th>
+                <th class="tx-cell">Status</th>
+                <th>Holder</th>
+                <th class="tx-cell">Profit</th>
+              </tr>
+            </thead>
+            <tbody data-bind="foreach: {data: transactions}">
+              <tr class="tx-style">
+                <td class="tx-cell" data-bind="datetime: date, format: 'time'"></td>
+                <td class="tx-cell" data-bind="text: status"></td>
+                <td class="tx-cell" data-bind="text: holder"></td>
+                <td class="tx-cell" data-bind="text: profit, attr: { title: odds }"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- /ko -->
+      </div>
+    </div>
+  </div><!-- /.col-sm-6 -->
+<!-- /ko -->
+</div>

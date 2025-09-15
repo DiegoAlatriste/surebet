@@ -1,0 +1,124 @@
+<div class="row">
+  <div class="col-sm-12 col-sm-12 col-xs-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Parameters</h3>
+      </div>
+      <div class="panel-body">
+        <form>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="lower-yield-threshold">Yield lower bound (%):</label>
+            <input class="form-control" id="lower-yield-threshold" data-bind="textInput: lowerYieldThreshold">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="upper-yield-threshold">Yield upper bound (%):</label>
+            <input class="form-control" id="upper-yield-threshold" data-bind="textInput: upperYieldThreshold">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="maximum-total-stake">Maximum total stake (€):</label>
+            <input class="form-control" id="maximum-total-stake" data-bind="textInput: maximumTotalStake">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="bet-expiration-time">Bet expiration time (s):</label>
+            <input class="form-control" id="bet-expiration-time" data-bind="textInput: betExpirationTime">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="time-to-check-expiration">Time to check expired bets (s):</label>
+            <input class="form-control" id="time-to-check-expiration" data-bind="textInput: timeToCheckExpiredBets">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="maximum-bet-age">Maximum bet age gap (s):</label>
+            <input class="form-control" id="maximum-bet-age" data-bind="textInput: maximumBetAge">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="maximum-bet-age">Number of sure bets to show:</label>
+            <input class="form-control" id="maximum-bet-age" data-bind="textInput: sureBetsToShow">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="throttling-control-gap">Time to active throttling control (ms):</label>
+            <input class="form-control" id="throttling-control-gap" data-bind="textInput: throttlingControlGap">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="time-alarm">Time between bets to sound alarm (s):</label>
+            <input class="form-control" id="time-alarm" data-bind="textInput: timeBetweenBetsToAlarm">
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="check-scores">Check scores (boolean):</label>
+            <input id="check-scores" type="checkbox" data-bind="checked: checkScoresRequired" />
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="check-scores">Filter doubles at 3rd set (boolean):</label>
+            <input id="check-scores" type="checkbox" data-bind="checked: filterDoublesGames" />
+          </div>
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <label for="check-scores">Automatic pilot (boolean):</label>
+            <input id="check-scores" type="checkbox" data-bind="checked: automaticPilot" />
+          </div>
+          <!--
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <button type="button" class="btn btn-default" data-bind="click: saveConfig, enable:!errors().length">
+              <i class='glyphicon glyphicon-floppy-disk'></i> Log
+            </button>
+          </div>
+          -->
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm-12 col-sm-12 col-xs-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Normalization cache</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="form-group col-md-4 col-sm-6 col-xs-12">
+            <button type="button" class="btn btn-default" data-bind="click: $root.cleanNormalizationCache">
+              <i class='glyphicon glyphicon-trash'></i> Clean
+            </button>
+            <button type="button" class="btn btn-default" data-bind="click: $root.sendCacheRequest">
+              <i class='glyphicon glyphicon-refresh'></i> Refresh list
+            </button>
+          </div>
+        </div>
+        <!-- ko if: normalizationCache().length > 0 -->
+        <div class="row">
+          <form>
+            <div class="form-group col-md-4 col-sm-6 col-xs-12">
+              <label for="cache-key">Cache key:</label>
+              <select id="cache-key" class="form-control" data-bind="options: cacheKeyOrderedList">
+              </select>
+            </div>
+            <div class="form-group col-md-4 col-sm-6 col-xs-12">
+              <label for="cache-new-value">New value:</label>
+              <input class="form-control" id="cache-new-value">
+            </div>
+            <div class="form-group col-md-4 col-sm-6 col-xs-12">
+              <button type="button" class="btn btn-default" data-bind="click: $root.updateCacheEntry">
+                <i class='glyphicon glyphicon-floppy-disk'></i> Update key
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="row" data-bind="foreach: {data: normalizationCache}">
+          <ul>
+            <li>
+              <span data-bind="text: sport"></span>
+              <ul data-bind="foreach: {data: entities}">
+                <li>
+                  <span style="font-style: italic;" data-bind="text: entity"></span>
+                  <ul data-bind="foreach: {data: games}">
+                    <li data-bind="text: key"></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <!-- /ko -->        
+      </div>
+    </div>
+  </div>
+</div>
